@@ -1,0 +1,156 @@
+:root {
+   --cor-primaria: #4a6b53;       
+  --cor-primaria-hover: #38523f; 
+  --cor-secundaria: #d98a7c;     
+  --cor-fundo: #faf8f5;          
+  --cor-superficie: #ffffff;     
+  --cor-texto: #2c3531;          
+  --cor-borda: #dcd7cd; 
+  --background-color: green:
+}
+.nome-loja {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: #4a6b53;
+    text-align: center;
+}
+
+
+.cadastro {
+    width: 400px;
+    padding: 25px;
+    background-color: rgb(245, 247, 234);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color:rgb(252, 236, 92);
+  color: var(--cor-texto);
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Estiliza cada bloco <div> do seu HTML */
+body > div {
+  background-color:rgb(228, 15, 15) var(--cor-superficie);
+  width: 100%;
+  max-width: 440px;
+  padding: 1rem 2rem;
+  border-left: 1px solid var(--cor-borda);
+  border-right: 1px solid var(--cor-borda);
+}
+
+/* Topo do cartão (primeira div - Nome) */
+body > div:first-of-type {
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--cor-borda);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 20px rgba(44, 53, 49, 0.03);
+}
+
+
+/* Base do cartão (última div - Confirmar Senha) */
+body > div:last-of-type {
+  padding-bottom: 2.25rem;
+  border-bottom: 1px solid var(--cor-borda);
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 12px 24px rgba(44, 53, 49, 0.06);
+}
+
+/* Estilização dos Labels */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--cor-texto);
+  margin-bottom: 0.45rem;
+}
+
+/* Estilização dos Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  border: 1.5px solid var(--cor-borda);
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+
+/* Efeito ao clicar/focar nos campos */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 4px rgba(74, 107, 83, 0.15);
+}
+
+/* Responsividade para telas pequenas */
+@media (max-width: 480px) {
+  body > div {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+body > .container-cadastro {
+    display: flex !important;
+    flex-direction: row !important;
+    width: 90% !important;
+    max-width: 1000px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+body > .container-cadastro img {
+    width: 50% !important;
+    max-width: 50% !important;
+    height: 700px !important;
+    object-fit: cover;
+}
+
+body > .container-cadastro .cadastro {
+    width: 50% !important;
+    max-width: 50% !important;
+    flex: 1;
+}
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+
+    background-color: #4a6b53;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 10px rgba(74, 107, 83, 0.20);
+}
