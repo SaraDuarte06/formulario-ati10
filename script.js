@@ -25,8 +25,8 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
     if(senha !==confitmar){
-        mostrarMensagem("as senhas não são iguais");
-        return
+        mostrarMensagem("as senhas não são iguais")
+        return;
     }
     const pessoas = obterPessoas();
         pessoas.push({nome, email, senha});
