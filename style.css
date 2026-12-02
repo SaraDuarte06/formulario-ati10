@@ -154,3 +154,10 @@ button {
 
     box-shadow: 0 4px 10px rgba(74, 107, 83, 0.20);
 }
+.rodape {
+  background-color:rgb(252, 236, 92);
+  color:#4a6b53;
+  width: 10000px;
+  padding: 50px;
+  text-align: center;
+}
