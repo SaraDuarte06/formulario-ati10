@@ -1,38 +1,42 @@
-document.addEventListener("DOMContentLoaded", function () {
+alert("bem-vindo a Flor de Liz!")
+function cadastro(){
 
-    const CHAVE_STORAGE = "Flor de liz";
-    const CAMPOS = ["nome", "email"];
-
-    const obterPessoas = () => JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || [];
-    const salvarPessoas = (dados) => localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dados));
-    const mostrarMensagem(texto, tipo){
-        mensagem.textContent =texto;
-    }
-    formulario.addEventListener("submit", function (e) {
-        e.preventDefault();
     const nome = document.getElementById("nome").value.trim();
-    const nome = document.getElementById("email").value.trim();
-    const nome = document.getElementById("senha").value();
-    const nome = document.getElementById("confirmar-senha").value();
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+    const confirmar = document.getElementById("confirmarsenha").value;
     
-        formulario.reset();
-    if(nome ===""||email ===""||senha""||confirmar ===""){
-        mostrarMensagem("Prencha todos os campos")
+
+    if(nome ==""||email ==""||senha == ""||confirmar ===""){
+        alert("Prencha todos os campos")
         return;
     }
     if (senha.length <8){
-        mostrarMensagem("sua senha tem que ter pelo menos 8 (oito) digitos")
-        return;
+        alert("sua senha tem que ter pelo menos 8 (oito) digitos")
+        return;     
     }
-    if(senha !==confitmar){
-        mostrarMensagem("as senhas não são iguais")
+    if(senha !== confirmar){
+        alert("as senhas não são iguais")
         return;
+    }else{
+            try{
+
+                const dados = JSON.parse(localStorage.getItem('cadastro_floricultura')) || [];
+                dados.push([{'nome':nome, 'email':email, 'senha':senha}])
+                localStorage.setItem('cadastro_floricultura', JSON.stringify(dados));
+                
+                //Limpar campos
+                document.getElementById("nome").value = "";
+                document.getElementById("email").value = "";
+                document.getElementById("senha").value = "";
+                document.getElementById("confirmarsenha").value = "";
+    
+                alert("Cadastro realizado com sucesso!")
+            }catch(error){
+                alert("nao foi possivelcadastrar");
+                console.log(error);
+            }
+
     }
-    const pessoas = obterPessoas();
-        pessoas.push({nome, email, senha});
-        salvarPessoas(pessoas);
-        mostrarMensagem("cadastro realizado com sucesso")
 
-    });
-
-});
+}
